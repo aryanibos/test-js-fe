@@ -21,7 +21,7 @@ State keranjang hidup di `CartProvider` (`src/context/CartProvider.jsx`) dengan 
 | `src/data` | Daftar produk |
 | `src/styles` | Variabel warna, layout, dan komponen |
 | `src/utils` | Format mata uang NT$ |
-| `docs` | Dokumen ini dan glosarium |
+| `docs` | Arsitektur, glosarium, onboarding, dan panduan pengembangan |
 
 `src/main.jsx` memasang `CartProvider` di luar `App`, jadi setiap komponen di bawahnya boleh memanggil `useCart`.
 
@@ -85,7 +85,7 @@ CSS memakai variabel di `:root` dan satu file, `src/styles/global.css`.
 - Header memakai flex, menempel di atas saat scroll.
 - Grid produk: 4 kolom, 2 kolom di bawah 960 px, 1 kolom di bawah 640 px.
 - Drawer selebar `min(420px, 100%)`, dengan overlay. Saat tertutup, drawer `inert` supaya tombol di dalamnya tidak ikut tab.
-- Dialog dan toast punya lapisan di atas drawer.
+- Overlay di z-index 30, toast di 35, drawer di 40, dialog di 50. Toast tetap terlihat di halaman, lalu berada di bawah drawer saat keranjang terbuka.
 
 Gambar produk sumber tidak tersedia. Setiap kartu memakai bidang warna dan huruf pertama nama, dari field `tone`.
 

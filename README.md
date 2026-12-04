@@ -47,6 +47,8 @@ Test-js-fe/
   docs/
     architecture.md       # arsitektur untuk klien
     GLOSSARY.md           # istilah domain dan UI
+    onboarding/           # setup dan peta kode untuk orang baru
+    development-guide/    # cara mengubah kode dan membuat build
   public/
     favicon.svg
   src/
@@ -64,3 +66,5 @@ Test-js-fe/
 
 - [Arsitektur](docs/architecture.md) menjelaskan stack, alur data, dan pemetaan lima fitur tes.
 - [Glosarium](docs/GLOSSARY.md) mendefinisikan istilah yang dipakai di kode dan di antarmuka.
+- [Onboarding](docs/onboarding/_index.md) membawa orang baru dari prasyarat sampai peta kode.
+- [Panduan pengembangan](docs/development-guide/_index.md) menjelaskan cara mengubah katalog, keranjang, tampilan, dan cara membuat build.
