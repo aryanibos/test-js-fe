@@ -36,6 +36,16 @@ function cartReducer(state, action) {
         ),
       }
     }
+    case 'adjustQuantity': {
+      const delta = Number(action.delta)
+      if (!Number.isFinite(delta) || delta === 0) return state
+      return {
+        items: state.items.map((item) => {
+          if (item.id !== action.productId) return item
+          return { ...item, quantity: Math.max(1, item.quantity + delta) }
+        }),
+      }
+    }
     case 'remove':
       return {
         items: state.items.filter((item) => item.id !== action.productId),
@@ -65,6 +75,9 @@ export function CartProvider({ children }) {
       },
       setQuantity(productId, quantity) {
         dispatch({ type: 'setQuantity', productId, quantity })
+      },
+      adjustQuantity(productId, delta) {
+        dispatch({ type: 'adjustQuantity', productId, delta })
       },
       removeItem(productId) {
         dispatch({ type: 'remove', productId })

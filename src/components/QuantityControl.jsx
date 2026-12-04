@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-export function QuantityControl({ quantity, onChange }) {
+export function QuantityControl({ quantity, onChange, onStep }) {
   const [draft, setDraft] = useState(String(quantity))
   const [syncedQuantity, setSyncedQuantity] = useState(quantity)
 
@@ -28,8 +28,11 @@ export function QuantityControl({ quantity, onChange }) {
 
   function step(delta) {
     const base = parsedDraft()
-    const current = base !== null && base >= 1 ? base : quantity
-    onChange(current + delta)
+    if (base !== null && base >= 1 && base !== quantity) {
+      onChange(base + delta)
+      return
+    }
+    onStep(delta)
   }
 
   return (

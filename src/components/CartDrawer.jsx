@@ -8,6 +8,7 @@ export function CartDrawer({
   totalPrice,
   onClose,
   onQuantity,
+  onStep,
   onRemove,
   onCheckout,
 }) {
@@ -40,6 +41,7 @@ export function CartDrawer({
                 key={item.id}
                 item={item}
                 onQuantity={onQuantity}
+                onStep={onStep}
                 onRemove={onRemove}
               />
             ))

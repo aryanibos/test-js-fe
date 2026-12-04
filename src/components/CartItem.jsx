@@ -1,7 +1,7 @@
 import { formatNTD } from '../utils/money.js'
 import { QuantityControl } from './QuantityControl.jsx'
 
-export function CartItem({ item, onQuantity, onRemove }) {
+export function CartItem({ item, onQuantity, onStep, onRemove }) {
   return (
     <article className="cart-item">
       <div className="cart-visual" style={{ backgroundColor: item.tone }}>
@@ -19,6 +19,7 @@ export function CartItem({ item, onQuantity, onRemove }) {
           <QuantityControl
             quantity={item.quantity}
             onChange={(next) => onQuantity(item, next)}
+            onStep={(delta) => onStep(item, delta)}
           />
           <p className="line-total">{formatNTD(item.price * item.quantity)}</p>
         </div>

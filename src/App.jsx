@@ -67,6 +67,14 @@ export default function App() {
     cart.setQuantity(item.id, quantity)
   }
 
+  function requestStep(item, delta) {
+    if (item.quantity + delta < 1) {
+      requestRemove(item)
+      return
+    }
+    cart.adjustQuantity(item.id, delta)
+  }
+
   function requestCheckout() {
     if (cart.totalQuantity === 0) return
     setDialog({ type: 'checkout' })
@@ -125,6 +133,7 @@ export default function App() {
         totalPrice={cart.totalPrice}
         onClose={() => setDrawerOpen(false)}
         onQuantity={requestQuantity}
+        onStep={requestStep}
         onRemove={requestRemove}
         onCheckout={requestCheckout}
       />

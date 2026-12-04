@@ -75,7 +75,7 @@ Badge di header dan kalimat「共 N 件」di drawer memakai `totalQuantity` yang
 | Notifikasi saat menambah barang | `ToastStack` menampilkan「已將「nama」加入購物車」. Checkout yang berhasil juga menampilkan toast. |
 | Total kuantitas | Badge header dan teks drawer menjumlahkan kuantitas, bukan jumlah baris. |
 | Kotak pencarian | `SearchBar` di atas grid. Hasil kosong menampilkan「找不到符合「kata」的商品」. |
-| Kuantitas kelipatan | `QuantityControl` mengirim angka absolut. Reducer menulis `quantity` dengan `Number`, jadi mengetik 5 atau menekan + berulang menghasilkan 2, 3, 4. Nilai 0 membuka dialog hapus, bukan menghapus diam-diam. |
+| Kuantitas kelipatan | Angka yang diketik dikirim utuh lewat `Number`. Tombol +/− mengirim selisih ke reducer, jadi klik beruntun tetap naik atau turun satu per satu. Nilai di bawah 1 membuka dialog hapus. |
 
 ## Layout
 

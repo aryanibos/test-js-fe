@@ -13,18 +13,22 @@ Teks antarmuka tetap bahasa Mandarin Tradisional, sama seperti halaman sumber. N
 
 Tidak ada backend dan tidak ada library state tambahan. Delapan produk ada di `src/data/products.js`. Checkout adalah simulasi.
 
-## Menjalankan
+## Instalasi
 
-Butuh Node.js `^20.19.0` atau `>=22.12.0`, plus npm.
+Butuh Git, Node.js `^20.19.0` atau `>=22.12.0`, dan npm.
+
+Salin repositori, masuk ke foldernya, lalu pasang dependensi. Ganti `<url-repositori>` dengan alamat Git yang diberikan klien.
 
 ```bash
+git clone <url-repositori>
+cd Test-js-fe
 npm install
 npm run dev
 ```
 
 Buka http://localhost:5173
 
-Perintah lain:
+Perintah lain, dijalankan dari folder yang sama:
 
 ```bash
 npm run lint
